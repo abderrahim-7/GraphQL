@@ -1,0 +1,102 @@
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  DELIVERED
+}
+
+type ListProduct {
+  data: [Product!]!
+  total: Int!
+  page: Int!
+  limit: Int!
+}
+
+type ListSeller {
+  data: [Seller!]!
+  total: Int!
+  page: Int!
+  limit: Int!
+}
+
+type ListOrder {
+  data: [Order!]!
+  total: Int!
+  page: Int!
+  limit: Int!
+}
+
+type ListCategory {
+  data: [String!]!
+  total: Int!
+  page: Int!
+  limit: Int!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  price: Float!
+  thumbnail: String
+  description: String
+  currency: String
+  stock: Int
+  images: [String!]!
+  category: String!
+  createdAt: String
+  seller: Seller
+}
+
+type Seller {
+  id: ID!
+  storeName: String!
+  email: String
+  phone: String
+  address: Address
+  rating: Float!
+  createdAt: String
+}
+
+type Address {
+  street: String!
+  city: String!
+  country: String!
+  zipCode: String!
+}
+
+type Order {
+  id: ID!
+  customerName: String!
+  products: [Product!]!
+  totalAmount: Float!
+  status: OrderStatus!
+  createdAt: String!
+}
+
+input AddressInput {
+  street: String!
+  city: String!
+  country: String!
+  zipCode: String!
+}
+
+input CreateOrderInput {
+  customerName: String!
+  products: [ID!]!
+  totalAmount: Float!
+  shippingAddress: AddressInput!
+}
+
+type Query {
+  products(page: Int!, limit: Int!, sortBy: String, order: String): ListProduct!
+  product(id: ID!): Product
+  sellers(page: Int!, limit: Int!): ListSeller!
+  seller(id: ID!): Seller
+  orders(
+    page: Int!
+    limit: Int!
+    productId: ID
+    customerName: String
+  ): ListOrder!
+  categories(page: Int!, limit: Int!): ListCategory!
+}
