@@ -1,1 +1,1 @@
-schema: "src/main/resources/graphql/**/*.graphqls"
+schema: "src/main/resources/graphql/*.graphqls"

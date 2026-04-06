@@ -1,38 +1,3 @@
-enum OrderStatus {
-  PENDING
-  PAID
-  SHIPPED
-  DELIVERED
-}
-
-type ListProduct {
-  data: [Product!]!
-  total: Int!
-  page: Int!
-  limit: Int!
-}
-
-type ListSeller {
-  data: [Seller!]!
-  total: Int!
-  page: Int!
-  limit: Int!
-}
-
-type ListOrder {
-  data: [Order!]!
-  total: Int!
-  page: Int!
-  limit: Int!
-}
-
-type ListCategory {
-  data: [String!]!
-  total: Int!
-  page: Int!
-  limit: Int!
-}
-
 type Product {
   id: ID!
   name: String!
@@ -41,10 +6,17 @@ type Product {
   description: String
   currency: String
   stock: Int
-  images: [String!]!
+  images: [String!]
   category: String!
   createdAt: String
   seller: Seller
+}
+
+type ListProduct {
+  data: [Product!]!
+  total: Int!
+  page: Int!
+  limit: Int!
 }
 
 type Seller {
@@ -57,11 +29,25 @@ type Seller {
   createdAt: String
 }
 
+type ListSeller {
+  data: [Seller!]!
+  total: Int!
+  page: Int!
+  limit: Int!
+}
+
 type Address {
   street: String!
   city: String!
   country: String!
   zipCode: String!
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  DELIVERED
 }
 
 type Order {
@@ -71,6 +57,44 @@ type Order {
   totalAmount: Float!
   status: OrderStatus!
   createdAt: String!
+}
+
+type ListOrder {
+  data: [Order!]!
+  total: Int!
+  page: Int!
+  limit: Int!
+}
+
+input ProductInput {
+  name: String!
+  price: Float!
+  thumbnail: String!
+  description: String!
+  currency: String!
+  stock: Int!
+  images: [String!]!
+  category: String!
+  sellerId: ID!
+}
+
+input UpdateProductInput {
+  price: Float
+  stock: Int
+}
+
+input SellerInput {
+  storeName: String!
+  email: String!
+  phone: String!
+  address: AddressInput!
+}
+
+input UpdateSellerInput {
+  storeName: String
+  phone: String
+  address: AddressInput
+  rating: Float
 }
 
 input AddressInput {
@@ -88,15 +112,29 @@ input CreateOrderInput {
 }
 
 type Query {
-  products(page: Int!, limit: Int!, sortBy: String, order: String): ListProduct!
-  product(id: ID!): Product
-  sellers(page: Int!, limit: Int!): ListSeller!
-  seller(id: ID!): Seller
-  orders(
-    page: Int!
-    limit: Int!
-    productId: ID
-    customerName: String
-  ): ListOrder!
-  categories(page: Int!, limit: Int!): ListCategory!
+  getProducts(page: Int, limit: Int): ListProduct!
+  getProductById(id: ID!): Product
+
+  getSellers(page: Int, limit: Int): ListSeller!
+  getSellerById(id: ID!): Seller
+
+  getOrders(page: Int, limit: Int): ListOrder!
+  getOrdersByProduct(productId: ID!, page: Int, limit: Int): ListOrder!
+  getOrdersByCustomer(customerName: String!, page: Int, limit: Int): ListOrder!
+
+  getCategories(page: Int, limit: Int): [String!]!
+}
+
+type Mutation {
+  createProduct(input: ProductInput!): Product!
+  updateProduct(id: ID!, input: UpdateProductInput!): Product!
+  deleteProduct(id: ID!): Boolean!
+
+  createSeller(input: SellerInput!): Seller!
+  updateSeller(id: ID!, input: UpdateSellerInput!): Seller!
+  deleteSeller(id: ID!): Boolean!
+
+  createOrder(input: CreateOrderInput!): Order!
+  updateOrderStatus(id: ID!, status: OrderStatus!): Order!
+  deleteOrder(id: ID!): Boolean!
 }
