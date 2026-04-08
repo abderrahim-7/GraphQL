@@ -2,13 +2,13 @@ type Product {
   id: ID!
   name: String!
   price: Float!
-  thumbnail: String
-  description: String
-  currency: String
-  stock: Int
+  thumbnail: String!
+  description: String!
+  currency: String!
+  stock: Int!
   images: [String!]
   category: String!
-  createdAt: String
+  createdAt: String!
   seller: Seller
 }
 
@@ -22,9 +22,9 @@ type ListProduct {
 type Seller {
   id: ID!
   storeName: String!
-  email: String
-  phone: String
-  address: Address
+  email: String!
+  phone: String!
+  address: Address!
   rating: Float!
   createdAt: String
 }
